@@ -7,7 +7,10 @@ use std::ops::Deref;
 use std::str::FromStr;
 
 use jiff::Timestamp;
+#[cfg(feature = "serde")]
+use serde::{Deserialize, Serialize};
 
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Clone, Debug)]
 pub struct Scrape {
     pub docs: HashMap<String, String>,
@@ -392,6 +395,7 @@ enum Quote {
     Escaped,
 }
 
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct Sample {
     pub metric: String,
@@ -406,6 +410,7 @@ fn parse_bucket(mut labels: Labels, label: &str) -> Option<(Labels, f64)> {
     Some((labels, value))
 }
 
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct Labels(HashMap<String, String>);
 
@@ -550,6 +555,7 @@ enum Escaping {
     Help,
 }
 
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
     Counter(f64),
@@ -573,12 +579,14 @@ impl Value {
     }
 }
 
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct HistogramCount {
     pub less_than: f64,
     pub count: f64,
 }
 
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct SummaryCount {
     pub quantile: f64,

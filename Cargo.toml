@@ -9,8 +9,12 @@ license = "Apache-2.0"
 keywords = ["prometheus", "parser"]
 repository = "https://github.com/djc/prometheus-parse"
 
+[features]
+serde = ["dep:serde", "jiff/serde"]
+
 [dependencies]
 jiff = { version = "1", default-features = false, features = ["std"] }
+serde = { version = "1", optional = true, features = ["derive"] }
 
 [lints.clippy]
 cloned_instead_of_copied = "warn"
